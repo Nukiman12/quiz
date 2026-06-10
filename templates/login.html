@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="kk">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PolyTech Scarlet Quiz — Кіру</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="container">
+  <header><div class="brand"><img src="/static/img/polytech.jpg" alt="PolyTech"><h1>Оқытушы кіруі</h1></div></header>
+  <div class="card" style="max-width:460px;margin:18px auto;">
+    {% if error %}<div class="card" style="background:rgba(255,43,43,.08);border-color:rgba(255,43,43,.4);color:#ffdede">{{error}}</div>{% endif %}
+    <form method="post">
+      <div class="field"><label>Құпиясөз</label><input name="password" type="password" placeholder="Пароль"></div>
+      <div class="actions"><button type="submit">Кіру</button></div>
+    </form>
+  </div>
+</div>
+</body>
+</html>

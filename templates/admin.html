@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PolyTech Scarlet Quiz — Әкімші</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand"><img src="/static/img/polytech.jpg" alt="PolyTech"><h1>Әкімші панелі</h1></div>
+    <div class="row" style="gap:8px"><a class="muted" href="/teacher">Оқытушы</a><a class="muted" href="/logout">Шығу</a></div>
+  </header>
+
+  <section class="card">
+    <h3>Жаңа сессия</h3>
+    <div class="grid" style="grid-template-columns:1fr 1fr;">
+      <div class="field"><label>Атауы</label><input id="s_name" value="Сабақ №1"></div>
+      <div class="field"><label>Сұрақ саны</label><input id="s_total" type="number" min="3" max="120" value="9"></div>
+      <div class="field"><label>Ұзақтығы (сек.)</label><input id="s_dur" type="number" min="0" value="0"></div>
+      <div class="field"><label>Ортақ старт</label><label><input type="checkbox" id="s_common" checked> Иә</label></div>
+      <div class="field"><label>Старт уақыты (UNIX epoch, бос — бірден)</label><input id="s_start" placeholder="1759400400"></div>
+      <div class="field"><label>Lock back</label><label><input type="checkbox" id="s_lock" checked> Иә</label></div>
+      <div class="field" style="grid-column:1/3"><label>Санаттар (үтірмен)</label><input id="s_cats" value="Word,Excel,Python,PowerPoint,Photoshop,CSharp,Windows,macOS,Linux,Git"></div>
+    </div>
+    <div class="row between">
+      <div class="muted">Экспорт: <a href="/admin/export.csv">CSV</a> • <a href="/admin/export.xlsx">Excel</a></div>
+      <div><button id="createBtn">Сессия құру</button></div>
+    </div>
+  </section>
+
+  <section class="card"><h3>Сессиялар</h3><div id="sessions" class="grid"></div></section>
+</div>
+
+<script>
+const sock = io(); sock.on("session_update", ()=> loadSessions());
+
+document.getElementById("createBtn").onclick = async () => {
+  const name = document.getElementById("s_name").value.trim() || "Сабақ";
+  const total = parseInt(document.getElementById("s_total").value||"9",10);
+  const dur = parseInt(document.getElementById("s_dur").value||"0",10);
+  const common = document.getElementById("s_common").checked;
+  const start = (document.getElementById("s_start").value||"").trim();
+  const lockb = document.getElementById("s_lock").checked;
+  const cats = (document.getElementById("s_cats").value||"").split(",").map(s=>s.trim()).filter(Boolean);
+  const payload = {name, total_questions: total, duration_sec: dur, common_start: common, start_time: start?parseInt(start,10):null, lock_back: lockb, categories: cats};
+  const r = await fetch("/api/admin/create_session",{method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(payload)});
+  const j = await r.json(); if(!r.ok){ alert(j.error||"Қате"); return; }
+  loadSessions();
+};
+
+async function loadSessions(){
+  const r = await fetch("/api/admin/list_sessions"); const arr = await r.json();
+  const el = document.getElementById("sessions");
+  el.innerHTML = arr.map(s => `
+    <div class="card">
+      <div class="row between">
+        <div><b>${escapeHtml(s.name)}</b> <span class="muted">#${s.id}</span></div>
+        <div>${s.is_active ? "Белсенді" : "Жабық"}</div>
+      </div>
+      <div class="muted">Старт: ${s.start_time || "дереу"} • Ұзақтығы: ${s.duration_sec}s • Ортақ: ${s.common_start?"иә":"жоқ"}</div>
+      <div class="muted">Санаттар: ${escapeHtml((s.categories||[]).join(", "))}</div>
+      <div class="row between">
+        <div>Сұрақ саны: <b>${s.total_questions}</b> • LockBack: ${s.lock_back?"иә":"жоқ"}</div>
+        <div>${s.is_active ? `<button onclick="endSession(${s.id})">Сессияны жабу</button>` : ""}</div>
+      </div>
+    </div>`).join("");
+}
+async function endSession(id){
+  if(!confirm("Сессияны жабу?")) return;
+  await fetch("/api/admin/end_session", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({session_id:id})});
+  loadSessions();
+}
+function escapeHtml(str){ return (str??"").replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s])); }
+loadSessions();
+</script>
+</body>
+</html>

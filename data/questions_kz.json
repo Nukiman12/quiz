@@ -1,0 +1,837 @@
+[
+  {
+    "id": "word-a1",
+    "category": "Word",
+    "level": "A",
+    "q": "Word-та құжатты сақтау үшін қай мәзір қолданылады?",
+    "options": [
+      "File → Save",
+      "Home → Save",
+      "Insert → Save"
+    ],
+    "answer": "File → Save"
+  },
+  {
+    "id": "word-a2",
+    "category": "Word",
+    "level": "A",
+    "q": "Құжатқа жаңа парақ қосу пернетақта арқылы:",
+    "options": [
+      "Ctrl+N",
+      "Ctrl+Enter",
+      "Ctrl+M"
+    ],
+    "answer": "Ctrl+Enter"
+  },
+  {
+    "id": "word-b1",
+    "category": "Word",
+    "level": "B",
+    "q": "Бет бағытталуын қай жерден ауыстырамыз?",
+    "options": [
+      "Layout → Orientation",
+      "Home → Orientation",
+      "View → Orientation"
+    ],
+    "answer": "Layout → Orientation"
+  },
+  {
+    "id": "word-b2",
+    "category": "Word",
+    "level": "B",
+    "q": "Беттерді нөмірлеу қайда?",
+    "options": [
+      "Insert → Page Number",
+      "Design → Page Number",
+      "References → Number"
+    ],
+    "answer": "Insert → Page Number"
+  },
+  {
+    "id": "word-c1",
+    "category": "Word",
+    "level": "C",
+    "q": "Мазмұнын автоматты жасау үшін алдын ала не бапталуы тиіс?",
+    "options": [
+      "Styles (Heading)",
+      "Themes",
+      "Watermark"
+    ],
+    "answer": "Styles (Heading)"
+  },
+  {
+    "id": "word-c2",
+    "category": "Word",
+    "level": "C",
+    "q": "Track Changes не үшін?",
+    "options": [
+      "Сурет салу",
+      "Өзгерістерді қадағалау",
+      "Гиперсілтеме құру"
+    ],
+    "answer": "Өзгерістерді қадағалау"
+  },
+  {
+    "id": "excel-a1",
+    "category": "Excel",
+    "level": "A",
+    "q": "Excel-де формула қандай таңбадан басталады?",
+    "options": [
+      "=",
+      "+",
+      "@"
+    ],
+    "answer": "="
+  },
+  {
+    "id": "excel-a2",
+    "category": "Excel",
+    "level": "A",
+    "q": "Ұяшықтардың ауқымын қалай белгілейміз?",
+    "options": [
+      "A1:A10",
+      "A1-A10",
+      "A1..A10"
+    ],
+    "answer": "A1:A10"
+  },
+  {
+    "id": "excel-b1",
+    "category": "Excel",
+    "level": "B",
+    "q": "Орташа мән функциясы:",
+    "options": [
+      "AVERAGE",
+      "MEAN",
+      "MID"
+    ],
+    "answer": "AVERAGE"
+  },
+  {
+    "id": "excel-b2",
+    "category": "Excel",
+    "level": "B",
+    "q": "Диаграмма қосу қай мәзірде?",
+    "options": [
+      "Insert",
+      "Home",
+      "Data"
+    ],
+    "answer": "Insert"
+  },
+  {
+    "id": "excel-c1",
+    "category": "Excel",
+    "level": "C",
+    "q": "Пивот-кесте атауы:",
+    "options": [
+      "PivotTable",
+      "DataTable",
+      "SmartTable"
+    ],
+    "answer": "PivotTable"
+  },
+  {
+    "id": "excel-c2",
+    "category": "Excel",
+    "level": "C",
+    "q": "VLOOKUP не істейді?",
+    "options": [
+      "Баған бойынша іздеу",
+      "Жол бойынша іздеу",
+      "Қосу операциясы"
+    ],
+    "answer": "Баған бойынша іздеу"
+  },
+  {
+    "id": "ppt-a1",
+    "category": "PowerPoint",
+    "level": "A",
+    "q": "Жаңа слайд қосу:",
+    "options": [
+      "Ctrl+M",
+      "Ctrl+N",
+      "Ctrl+Shift+N"
+    ],
+    "answer": "Ctrl+M"
+  },
+  {
+    "id": "ppt-a2",
+    "category": "PowerPoint",
+    "level": "A",
+    "q": "Слайдтарды реттеу көрінісі:",
+    "options": [
+      "Slide Sorter",
+      "Reading View",
+      "Notes Page"
+    ],
+    "answer": "Slide Sorter"
+  },
+  {
+    "id": "ppt-b1",
+    "category": "PowerPoint",
+    "level": "B",
+    "q": "Анимация қосу бөлімі:",
+    "options": [
+      "Animations",
+      "Transitions",
+      "Design"
+    ],
+    "answer": "Animations"
+  },
+  {
+    "id": "ppt-b2",
+    "category": "PowerPoint",
+    "level": "B",
+    "q": "Қаріптерді бірдейлеу:",
+    "options": [
+      "Design → Fonts",
+      "Home → Font",
+      "View → Outline"
+    ],
+    "answer": "Design → Fonts"
+  },
+  {
+    "id": "ppt-c1",
+    "category": "PowerPoint",
+    "level": "C",
+    "q": "Master Slide не үшін керек?",
+    "options": [
+      "Жалпы стиль/қалып",
+      "Сурет салу",
+      "Дыбыс жазу"
+    ],
+    "answer": "Жалпы стиль/қалып"
+  },
+  {
+    "id": "ppt-c2",
+    "category": "PowerPoint",
+    "level": "C",
+    "q": "Слайдты уақытқа қарай авто ауыстыру:",
+    "options": [
+      "Transitions → Timing",
+      "Review → Timer",
+      "View → Timing"
+    ],
+    "answer": "Transitions → Timing"
+  },
+  {
+    "id": "ps-a1",
+    "category": "Photoshop",
+    "level": "A",
+    "q": "Қабат (Layer) қосу пернесі:",
+    "options": [
+      "Ctrl+Shift+N",
+      "Ctrl+N",
+      "Ctrl+Alt+N"
+    ],
+    "answer": "Ctrl+Shift+N"
+  },
+  {
+    "id": "ps-a2",
+    "category": "Photoshop",
+    "level": "A",
+    "q": "Қай құрал таңдау үшін?",
+    "options": [
+      "Move (V)",
+      "Brush (B)",
+      "Crop (C)"
+    ],
+    "answer": "Move (V)"
+  },
+  {
+    "id": "ps-b1",
+    "category": "Photoshop",
+    "level": "B",
+    "q": "Mask не үшін қолданылады?",
+    "options": [
+      "Жасырын/көріну басқару",
+      "Қарапайым өшіру",
+      "Түс түзету"
+    ],
+    "answer": "Жасырын/көріну басқару"
+  },
+  {
+    "id": "ps-b2",
+    "category": "Photoshop",
+    "level": "B",
+    "q": "Smart Object артықшылығы:",
+    "options": [
+      "Деструктив емес өңдеу",
+      "Файл өлшемін кішірейтеді",
+      "Жаңа қабат қоспайды"
+    ],
+    "answer": "Деструктив емес өңдеу"
+  },
+  {
+    "id": "ps-c1",
+    "category": "Photoshop",
+    "level": "C",
+    "q": "Curves қайда орналасқан?",
+    "options": [
+      "Image → Adjustments → Curves",
+      "Layer → New",
+      "Filter → Camera Raw"
+    ],
+    "answer": "Image → Adjustments → Curves"
+  },
+  {
+    "id": "ps-c2",
+    "category": "Photoshop",
+    "level": "C",
+    "q": "Blend Modes қай жерде?",
+    "options": [
+      "Layers панелінде",
+      "History панелінде",
+      "Navigator панелінде"
+    ],
+    "answer": "Layers панелінде"
+  },
+  {
+    "id": "py-a1",
+    "category": "Python",
+    "level": "A",
+    "q": "Функцияны анықтау кілт сөзі:",
+    "options": [
+      "def",
+      "func",
+      "function"
+    ],
+    "answer": "def"
+  },
+  {
+    "id": "py-a2",
+    "category": "Python",
+    "level": "A",
+    "q": "Тізім құру мысалы:",
+    "options": [
+      "[1,2,3]",
+      "(1,2,3)",
+      "{1,2,3}"
+    ],
+    "answer": "[1,2,3]"
+  },
+  {
+    "id": "py-b1",
+    "category": "Python",
+    "level": "B",
+    "q": "List comprehension синтаксисі:",
+    "options": [
+      "[x for x in it]",
+      "(x in it)",
+      "{x:it}"
+    ],
+    "answer": "[x for x in it]"
+  },
+  {
+    "id": "py-b2",
+    "category": "Python",
+    "level": "B",
+    "q": "Қателерді өңдеу:",
+    "options": [
+      "try/except",
+      "guard/catch",
+      "error/handle"
+    ],
+    "answer": "try/except"
+  },
+  {
+    "id": "py-c1",
+    "category": "Python",
+    "level": "C",
+    "q": "Декораторды белгілеу үшін:",
+    "options": [
+      "@name",
+      "decor name",
+      "def @name"
+    ],
+    "answer": "@name"
+  },
+  {
+    "id": "py-c2",
+    "category": "Python",
+    "level": "C",
+    "q": "Генераторды қай сөз тудырады?",
+    "options": [
+      "yield",
+      "gen",
+      "return*"
+    ],
+    "answer": "yield"
+  },
+  {
+    "id": "cs-a1",
+    "category": "CSharp",
+    "level": "A",
+    "q": "Айнымалы жариялау дұрыс мысал:",
+    "options": [
+      "int x = 5;",
+      "var int x = 5;",
+      "int = 5 x;"
+    ],
+    "answer": "int x = 5;"
+  },
+  {
+    "id": "cs-a2",
+    "category": "CSharp",
+    "level": "A",
+    "q": "Мәліметтерді шығару:",
+    "options": [
+      "Console.WriteLine()",
+      "print()",
+      "System.out.println()"
+    ],
+    "answer": "Console.WriteLine()"
+  },
+  {
+    "id": "cs-b1",
+    "category": "CSharp",
+    "level": "B",
+    "q": "Сілтеме типі қайсы?",
+    "options": [
+      "string",
+      "int",
+      "bool"
+    ],
+    "answer": "string"
+  },
+  {
+    "id": "cs-b2",
+    "category": "CSharp",
+    "level": "B",
+    "q": "LINQ қай кеңістікте?",
+    "options": [
+      "System.Linq",
+      "System.Core",
+      "System.Data"
+    ],
+    "answer": "System.Linq"
+  },
+  {
+    "id": "cs-c1",
+    "category": "CSharp",
+    "level": "C",
+    "q": "async/await не үшін?",
+    "options": [
+      "Асинхронды орындау",
+      "Жадыны босату",
+      "GUI салу"
+    ],
+    "answer": "Асинхронды орындау"
+  },
+  {
+    "id": "cs-c2",                                  
+    "category": "CSharp",
+    "level": "C",
+    "q": "Интерфейс анықтау кілті:",
+    "options": [
+      "interface",
+      "abstract",
+      "base"
+    ],
+    "answer": "interface"
+  },
+  {
+    "id": "ppt-a3",
+    "category": "PowerPoint",
+    "level": "A",
+    "q": "Презентацияны сақтау үшін пернетақта қысқартуы:",
+    "options": ["Ctrl+S", "Ctrl+P", "Ctrl+Shift+S"],
+    "answer": "Ctrl+S"
+  },
+  {
+    "id": "ppt-a4",
+    "category": "PowerPoint",
+    "level": "A",
+    "q": "Слайдқа сурет қосу:",
+    "options": ["Insert → Pictures", "Design → Pictures", "View → Pictures"],
+    "answer": "Insert → Pictures"
+  },
+  {
+    "id": "ppt-b3",
+    "category": "PowerPoint",
+    "level": "B",
+    "q": "Слайд нөмірін көрсету:",
+    "options": ["Insert → Header & Footer", "View → Notes", "Review → Numbering"],
+    "answer": "Insert → Header & Footer"
+  },
+  {
+    "id": "ppt-c3",
+    "category": "PowerPoint",
+    "level": "C",
+    "q": "Анимация тәртібін басқару қай жерде?",
+    "options": ["Animations → Animation Pane", "Transitions → Effect Options", "Slide Show → Set Up"],
+    "answer": "Animations → Animation Pane"
+  },
+
+  {
+    "id": "ps-a3",
+    "category": "Photoshop",
+    "level": "A",
+    "q": "Қабатты көшірудің жылдам әдісі:",
+    "options": ["Ctrl+J", "Ctrl+D", "Ctrl+Shift+J"],
+    "answer": "Ctrl+J"
+  },
+  {
+    "id": "ps-a4",
+    "category": "Photoshop",
+    "level": "A",
+    "q": "Қою (Paste) қысқартуы:",
+    "options": ["Ctrl+V", "Ctrl+P", "Ctrl+Shift+V"],
+    "answer": "Ctrl+V"
+  },
+  {
+    "id": "ps-b3",
+    "category": "Photoshop",
+    "level": "B",
+    "q": "Селективті түсті түзету үшін қандай қабат қолайлы?",
+    "options": ["Adjustment Layer", "Fill Layer", "Shape Layer"],
+    "answer": "Adjustment Layer"
+  },
+  {
+    "id": "ps-c3",
+    "category": "Photoshop",
+    "level": "C",
+    "q": "Smart Filter деген не?",
+    "options": ["Қолданылған фильтрлерді кейін өзгертуге болады", "Фильтрлерді біріктіреді және жазып қояды", "Тек бір рет қолданылатын фильтр"],
+    "answer": "Қолданылған фильтрлерді кейін өзгертуге болады"
+  },
+
+  {
+    "id": "py-a3",
+    "category": "Python",
+    "level": "A",
+    "q": "Модульді қосу үшін:",
+    "options": ["import module", "use module", "include module"],
+    "answer": "import module"
+  },
+  {
+    "id": "py-a4",
+    "category": "Python",
+    "level": "A",
+    "q": "Сөздік (dict) мысалы:",
+    "options": ["{\"a\":1}", "[\"a\",1]", "(\"a\",1)"],
+    "answer": "{\"a\":1}"
+  },
+  {
+    "id": "py-b3",
+    "category": "Python",
+    "level": "B",
+    "q": "Виртуалды орта құру командасы (әдеттегі):",
+    "options": ["python -m venv .venv", "pip new venv", "venv create"],
+    "answer": "python -m venv .venv"
+  },
+  {
+    "id": "py-c3",
+    "category": "Python",
+    "level": "C",
+    "q": "Генератор функциясының артықшылығы:",
+    "options": ["Жадыны үнемдейді", "Кодты жылдам тереді", "Синтаксисі қысқа болғандықтан әрқашан тезірек"],
+    "answer": "Жадыны үнемдейді"
+  },
+
+  {
+    "id": "cs-a3",
+    "category": "CSharp",
+    "level": "A",
+    "q": "Жолды біріктіру мысалы:",
+    "options": ["\"Hello\" + \" \" + \"World\"", "concat(\"Hello\",\"World\")", "join(\"Hello\",\"World\")"],
+    "answer": "\"Hello\" + \" \" + \"World\""
+  },
+  {
+    "id": "cs-a4",
+    "category": "CSharp",
+    "level": "A",
+    "q": "Массив жариялау:",
+    "options": ["int[] a = new int[5];", "array<int> a(5);", "int a = [5];"],
+    "answer": "int[] a = new int[5];"
+  },
+  {
+    "id": "cs-b3",
+    "category": "CSharp",
+    "level": "B",
+    "q": "using операторы не үшін қолданылады?",
+    "options": ["Ресурстарды уақытында босату", "Кодты жылдам орындау", "UI элементін қосу"],
+    "answer": "Ресурстарды уақытында босату"
+  },
+  {
+    "id": "cs-c3",
+    "category": "CSharp",
+    "level": "C",
+    "q": "Dependency Injection негізгі мақсаты:",
+    "options": ["Тәуелділіктерді әлсіз байланыстыру", "Кодты қысқарту", "GUI өнімділігін арттыру"],
+    "answer": "Тәуелділіктерді әлсіз байланыстыру"
+  },
+
+
+  {
+    "id": "win-a1",
+    "category": "Windows",
+    "level": "A",
+    "q": "Файл шолушыны ашу пернесі:",
+    "options": ["Win+E", "Win+R", "Alt+Tab"],
+    "answer": "Win+E"
+  },
+  {
+    "id": "win-a2",
+    "category": "Windows",
+    "level": "A",
+    "q": "Жүйелік параметрлерді ашу:",
+    "options": ["Win+I", "Win+S", "Win+D"],
+    "answer": "Win+I"
+  },
+  {
+    "id": "win-a3",
+    "category": "Windows",
+    "level": "A",
+    "q": "Скриншотты буферге түсіру:",
+    "options": ["PrtSc", "F12", "Ctrl+PrtSc"],
+    "answer": "PrtSc"
+  },
+  {
+    "id": "win-a4",
+    "category": "Windows",
+    "level": "A",
+    "q": "Терезені толық экранға кеңейту:",
+    "options": ["Win+Up", "Win+Left", "Win+Tab"],
+    "answer": "Win+Up"
+  },
+  {
+    "id": "win-b1",
+    "category": "Windows",
+    "level": "B",
+    "q": "Қосымшаларды жою/өзгерту бөлімі:",
+    "options": ["Settings → Apps", "Control Panel → Network", "Settings → Gaming"],
+    "answer": "Settings → Apps"
+  },
+  {
+    "id": "win-b2",
+    "category": "Windows",
+    "level": "B",
+    "q": "Task Manager-ді жылдам ашу:",
+    "options": ["Ctrl+Shift+Esc", "Ctrl+Alt+Del → Sign out", "Win+G"],
+    "answer": "Ctrl+Shift+Esc"
+  },
+  {
+    "id": "win-b3",
+    "category": "Windows",
+    "level": "B",
+    "q": "Файл кеңейтімдерін көрсету баптауы:",
+    "options": ["File Explorer → View → File name extensions", "Settings → Privacy", "Edge → Settings"],
+    "answer": "File Explorer → View → File name extensions"
+  },
+  {
+    "id": "win-c1",
+    "category": "Windows",
+    "level": "C",
+    "q": "Disk Management ашу командасы (Run):",
+    "options": ["diskmgmt.msc", "devmgmt.msc", "gpedit.msc"],
+    "answer": "diskmgmt.msc"
+  },
+  {
+    "id": "win-c2",
+    "category": "Windows",
+    "level": "C",
+    "q": "Қауіпсіз жүктеу режимі қалай аталады?",
+    "options": ["Safe Mode", "Protected Boot", "Reduced Mode"],
+    "answer": "Safe Mode"
+  },
+  {
+    "id": "win-c3",
+    "category": "Windows",
+    "level": "C",
+    "q": "Файл бүтіндігін тексеру утилитасы:",
+    "options": ["sfc /scannow", "ipconfig /flushdns", "chkdsk /format"],
+    "answer": "sfc /scannow"
+  },
+
+
+  {
+    "id": "mac-a1",
+    "category": "macOS",
+    "level": "A",
+    "q": "Spotlight іздеуін ашу:",
+    "options": ["Cmd+Space", "Cmd+Tab", "Ctrl+Space"],
+    "answer": "Cmd+Space"
+  },
+  {
+    "id": "mac-a2",
+    "category": "macOS",
+    "level": "A",
+    "q": "Қолданбаны жабу пернесі:",
+    "options": ["Cmd+Q", "Cmd+W", "Cmd+H"],
+    "answer": "Cmd+Q"
+  },
+  {
+    "id": "mac-a3",
+    "category": "macOS",
+    "level": "A",
+    "q": "Скриншот алу (аймақты таңдау):",
+    "options": ["Cmd+Shift+4", "Cmd+Shift+3", "Cmd+Shift+5"],
+    "answer": "Cmd+Shift+4"
+  },
+  {
+    "id": "mac-a4",
+    "category": "macOS",
+    "level": "A",
+    "q": "Finder деген не?",
+    "options": ["Файл менеджері", "Браузер", "Пошта клиенті"],
+    "answer": "Файл менеджері"
+  },
+  {
+    "id": "mac-b1",
+    "category": "macOS",
+    "level": "B",
+    "q": "Қолданбаларды жоюдың дұрыс жолы:",
+    "options": ["App-ты Trash-қа сүйреп апару", "App ішінде Delete батырмасы", "Terminal-да rm -rf /"],
+    "answer": "App-ты Trash-қа сүйреп апару"
+  },
+  {
+    "id": "mac-b2",
+    "category": "macOS",
+    "level": "B",
+    "q": "Mission Control не үшін?",
+    "options": ["Терезелер мен жұмыс үстелдерін басқару", "Wi-Fi баптау", "Аудио жазу"],
+    "answer": "Терезелер мен жұмыс үстелдерін басқару"
+  },
+  {
+    "id": "mac-b3",
+    "category": "macOS",
+    "level": "B",
+    "q": "Қолданбаны жылдам ауыстыру:",
+    "options": ["Cmd+Tab", "Cmd+`", "Ctrl+Tab"],
+    "answer": "Cmd+Tab"
+  },
+  {
+    "id": "mac-c1",
+    "category": "macOS",
+    "level": "C",
+    "q": "Қауіпсіздік және құпиялық баптаулары:",
+    "options": ["System Settings → Privacy & Security", "Safari → Preferences", "App Store → Updates"],
+    "answer": "System Settings → Privacy & Security"
+  },
+  {
+    "id": "mac-c2",
+    "category": "macOS",
+    "level": "C",
+    "q": "Homebrew деген не?",
+    "options": ["Пакет менеджері", "Виртуалды машина", "Файл жүйесі"],
+    "answer": "Пакет менеджері"
+  },
+  {
+    "id": "mac-c3",
+    "category": "macOS",
+    "level": "C",
+    "q": "Gatekeeper не істейді?",
+    "options": ["Қосымшалардың сенімділігін тексереді", "RAM-ды тазалайды", "GPU драйверін жаңартады"],
+    "answer": "Қосымшалардың сенімділігін тексереді"
+  },
+
+
+  {
+    "id": "linux-a1",
+    "category": "Linux",
+    "level": "A",
+    "q": "Linux-та ағымдағы қалтаны көрсету командасы:",
+    "options": ["pwd", "ls", "cat"],
+    "answer": "pwd"
+  },
+  {
+    "id": "linux-a2",
+    "category": "Linux",
+    "level": "A",
+    "q": "Файлдар тізімін шығару:",
+    "options": ["ls", "cd", "mv"],
+    "answer": "ls"
+  },
+  {
+    "id": "linux-a3",
+    "category": "Linux",
+    "level": "A",
+    "q": "Қалтаны ауыстыру:",
+    "options": ["cd", "cp", "rm"],
+    "answer": "cd"
+  },
+  {
+    "id": "linux-a4",
+    "category": "Linux",
+    "level": "A",
+    "q": "Файлды көшіру:",
+    "options": ["cp src dst", "mv src dst", "copy src dst"],
+    "answer": "cp src dst"
+  },
+  {
+    "id": "linux-b1",
+    "category": "Linux",
+    "level": "B",
+    "q": "Файл рұқсаттарын өзгерту:",
+    "options": ["chmod", "chdir", "ps"],
+    "answer": "chmod"
+  },
+  {
+    "id": "linux-b2",
+    "category": "Linux",
+    "level": "B",
+    "q": "Пакет орнату (Debian/Ubuntu):",
+    "options": ["apt install", "yum install", "pacman -S"],
+    "answer": "apt install"
+  },
+  {
+    "id": "linux-b3",
+    "category": "Linux",
+    "level": "B",
+    "q": "Қызметті күйін тексеру (systemd):",
+    "options": ["systemctl status", "service run", "sysctl check"],
+    "answer": "systemctl status"
+  },
+  {
+    "id": "linux-c1",
+    "category": "Linux",
+    "level": "C",
+    "q": "Процестерді көрсету:",
+    "options": ["ps aux", "top -k", "proc list"],
+    "answer": "ps aux"
+  },
+  {
+    "id": "linux-c2",
+    "category": "Linux",
+    "level": "C",
+    "q": "Журналдарды қарау (systemd):",
+    "options": ["journalctl", "logshow", "dmesg -w-only"],
+    "answer": "journalctl"
+  },
+  {
+    "id": "linux-c3",
+    "category": "Linux",
+    "level": "C",
+    "q": "Пайдаланушыны sudo тобына қосу (Ubuntu):",
+    "options": ["usermod -aG sudo user", "addsudo user", "sudo -add user"],
+    "answer": "usermod -aG sudo user"
+  },
+
+
+  {
+    "id": "git-a1",
+    "category": "Git",
+    "level": "A",
+    "q": "Жаңа репозиторий инициализациялау:",
+    "options": ["git init", "git start", "git new"],
+    "answer": "git init"
+  },
+  {
+    "id": "git-b1",
+    "category": "Git",
+    "level": "B",
+    "q": "Сақталмаған өзгерістерді көру:",
+    "options": ["git status", "git show", "git diff --cached"],
+    "answer": "git status"
+  },
+  {
+    "id": "git-c1",
+    "category": "Git",
+    "level": "C",
+    "q": "Қашықтағы репозиторийге жіберу:",
+    "options": ["git push origin main", "git send origin main", "git upload main"],
+    "answer": "git push origin main"
+  }
+]

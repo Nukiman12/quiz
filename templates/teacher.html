@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PolyTech Scarlet Quiz — Оқытушы</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand"><img src="/static/img/polytech.jpg" alt="PolyTech"><h1>Оқытушы панелі</h1></div>
+    <a class="muted" href="/admin">Әкімші</a>
+  </header>
+
+  <section class="card"><div id="list" class="grid"></div></section>
+</div>
+<script>
+const sock = io(); sock.on("progress_update", refresh); sock.on("session_update", refresh);
+async function refresh(){
+  const r = await fetch("/api/progress"); const arr = await r.json(); const el = document.getElementById("list");
+  if(!arr.length){ el.innerHTML = "<div class='muted'>Әзірге әрекет жоқ</div>"; return; }
+  arr.sort((a,b)=>b.created_at-a.created_at);
+  el.innerHTML = arr.map(s => `<div class="card">
+    <div class="row between">
+      <div><b>${escapeHtml(s.nickname)}</b> <span class="muted">#${s.student_id}</span></div>
+      <div class="muted">${tsToTime(s.created_at)}</div>
+    </div>
+    <div class="row between">
+      <div>Жауап берді: <b>${s.answered}</b> / ${s.total} • Дұрыс: <b>${s.correct}</b></div>
+      <div class="muted">Қалған уақыт: ${secondsFmt(s.remain_sec)}</div>
+    </div>
+    <div class="progress"><div class="bar" style="width:${Math.max(0,Math.min(100,s.progress_pct||0))}%"></div></div>
+  </div>`).join("");
+}
+function tsToTime(ts){ if(!ts) return "—"; return new Date(ts*1000).toLocaleTimeString(); }
+function secondsFmt(n){ if(n==null) return "—"; const m=Math.floor(n/60), s=n%60; return `${m}м ${s}с`; }
+function escapeHtml(s){ return (s??"").replace(/[&<>\"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+refresh();
+</script>
+</body>
+</html>

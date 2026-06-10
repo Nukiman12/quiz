@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PolyTech Scarlet Quiz — Студент</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="/static/img/polytech.jpg" alt="PolyTech">
+        <h1>PolyTech Scarlet Quiz</h1>
+      </div>
+      <span class="muted">Red • White • Glow</span>
+    </header>
+
+    <section id="stage" class="card">
+      <p class="muted">Никнейм енгізіп, санаттарды таңдаңыз. Егер оқытушы «Ортақ старт» қосса — старт уақыты келгенде тест өзі басталады.</p>
+      <div class="field"><label for="nick">Никнейм</label><input id="nick" placeholder="Мысалы: Aigerim_2007"></div>
+      <div class="field"><label for="total">Сұрақ саны</label><input id="total" type="number" min="3" max="60" value="9"></div>
+      <div class="field">
+        <label>Санаттар</label>
+        <div class="chips">
+          <label><input type="checkbox" value="Word" checked> Word</label>
+          <label><input type="checkbox" value="Excel" checked> Excel</label>
+          <label><input type="checkbox" value="Python" checked> Python</label>
+          <label><input type="checkbox" value="PowerPoint" checked> PowerPoint</label>
+          <label><input type="checkbox" value="Photoshop" checked> Photoshop</label>
+          <label><input type="checkbox" value="CSharp" checked> C#</label>
+          <label><input type="checkbox" value="Windows" checked> Windows</label>
+          <label><input type="checkbox" value="macOS" checked> macOS</label>
+          <label><input type="checkbox" value="Linux" checked> Linux</label>
+          <label><input type="checkbox" value="Git" checked> Git</label>
+        </div>
+      </div>
+      <div class="actions"><button id="startBtn">Бастау</button></div>
+    </section>
+
+    <section id="wait" class="card" style="display:none">
+      <h3>Сабақ басталуын күтіңіз…</h3>
+      <div>Старт уақыты: <b id="startAt">—</b></div>
+      <div class="muted">Ортақ старт режимі қосулы.</div>
+    </section>
+
+    <section id="quiz" class="card" style="display:none">
+      <div class="row between">
+        <div>Студент: <b id="who"></b></div>
+        <div>Сұрақ: <span id="counter"></span> • Қалған уақыт: <b id="left">—</b></div>
+      </div>
+      <div id="meta" class="muted"></div>
+
+      <div class="row between" style="margin:8px 0 6px">
+        <div id="streakWrap" class="muted"></div>
+        <div id="livesWrap"></div>
+      </div>
+
+      <h3 id="qtext" class="q"></h3>
+      <div id="opts" class="opts"></div>
+      <div class="actions"><button id="submitBtn">Жауап беру</button></div>
+    </section>
+
+    <div class="footer">© PolyTech Scarlet Quiz — Flask • SQLite • Socket.IO</div>
+  </div>
+
+<script type="module">
+import { fireConfetti, toast } from '/static/app.js';
+const sock = io();
+
+let studentId=null, attemptId=null, totalQ=0, currentQ=null;
+let startTime=null, durationSec=0, timerId=null;
+
+function getCats(){
+  return [...document.querySelectorAll('input[type="checkbox"]:checked')].map(x=>x.value);
+}
+
+document.getElementById("startBtn").onclick = async () => {
+  const nick = document.getElementById("nick").value.trim();
+  const total = parseInt(document.getElementById("total").value||"9",10);
+  const cats = getCats();
+  if (!nick) { toast("Никнейм енгізіңіз","err"); return; }
+  if (!total || total<3) { toast("Кемінде 3 сұрақ таңдаңыз","err"); return; }
+
+  const deviceInfo = { ua: navigator.userAgent, lang: navigator.language, dpr: window.devicePixelRatio||1 };
+  let r = await fetch("/api/register",{method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({nickname:nick, device_info: deviceInfo})});
+  let j = await r.json(); if(!r.ok){ toast(j.error||"Қате","err"); return; }
+  studentId = j.student_id;
+
+  r = await fetch("/api/start",{method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({student_id:studentId, total:total, categories:cats})});
+  j = await r.json(); if(!r.ok){ toast(j.error||"Қате","err"); return; }
+
+  attemptId = j.attempt_id; totalQ = j.total; startTime = j.start_time; durationSec = j.duration_sec||0;
+
+  document.getElementById("stage").style.display="none";
+  document.getElementById("who").innerText = `${studentId} • ${nick}`;
+  renderStreak(0); renderLives(3);
+
+  if (j.waiting){
+    document.getElementById("wait").style.display="block";
+    if (startTime) document.getElementById("startAt").innerText = new Date(startTime*1000).toLocaleString();
+    const poll = async () => {
+      const rr = await fetch("/api/wait_or_question?attempt_id="+attemptId);
+      const jj = await rr.json();
+      if (jj.waiting){ setTimeout(poll, 1000); return; }
+      document.getElementById("wait").style.display="none";
+      document.getElementById("quiz").style.display="block";
+      currentQ = jj.question; renderQuestion(currentQ); beginTimer();
+    }; poll();
+  } else {
+    document.getElementById("quiz").style.display="block";
+    currentQ = j.question; renderQuestion(currentQ); beginTimer();
+  }
+};
+
+function beginTimer(){
+  if (!durationSec || !startTime) return;
+  function tick(){
+    const now = Math.floor(Date.now()/1000);
+    const left = startTime + durationSec - now;
+    document.getElementById("left").innerText = left<=0 ? "0м 0с" : `${Math.floor(left/60)}м ${left%60}с`;
+    if (left <= 0) clearInterval(timerId);
+  }
+  tick(); timerId = setInterval(tick, 1000);
+}
+
+function renderQuestion(q){
+  if (!q){ finished(); return; }
+  document.getElementById("counter").innerText = (q.idx+1) + " / " + totalQ;
+  document.getElementById("qtext").innerText = q.q;
+  document.getElementById("meta").innerText = `Санат: ${q.category} • Деңгей: ${q.level}`;
+  document.getElementById("opts").innerHTML = q.options.map(o=>`<label class="opt"><input type="radio" name="opt" value="${o}"> ${o}</label>`).join("");
+}
+
+function renderStreak(n){
+  const el = document.getElementById("streakWrap");
+  if (!n || n<=0){ el.innerHTML = ""; return; }
+  el.innerHTML = `<span style="display:inline-flex;align-items:center;gap:8px;font-weight:700">
+    <img src="/static/img/fire.gif" alt="fire" style="width:24px;height:24px;border-radius:4px"> Серия: ${n}
+  </span>`;
+}
+
+function renderLives(heartsLeft){
+  const el = document.getElementById("livesWrap");
+  const total = 3;
+  let html = '<div class="row" style="gap:6px">';
+  for (let i=0;i<total;i++){
+    const on = i < heartsLeft;
+    html += `<img src="/static/img/heart.gif" alt="heart" style="width:22px;height:22px;opacity:${on?1:.25}">`;
+  }
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+function finished(){
+  document.getElementById("qtext").innerText = "Тест аяқталды. Рақмет!";
+  document.getElementById("opts").innerHTML = "";
+  document.getElementById("submitBtn").style.display = "none";
+  document.getElementById("counter").innerText = totalQ + " / " + totalQ;
+}
+
+document.getElementById("submitBtn").onclick = async () => {
+  const sel = document.querySelector('input[name="opt"]:checked');
+  if (!sel){ toast("Жауапты таңдаңыз","err"); return; }
+  const ans = sel.value;
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true;
+
+  const r = await fetch("/api/submit",{method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({attempt_id:attemptId, question_id: currentQ.id, answer: ans})});
+  if (!r.ok){
+    let jj={}; try{ jj = await r.json(); }catch(e){}
+    if (jj.error) toast(jj.error,"err");
+    btn.disabled = false;
+    return;
+  }
+
+  const j = await r.json();
+  renderStreak(j.streak);
+  if (!j.correct) toast("Қате. Жүрек кеміді.","err");
+  renderLives(j.hearts_left ?? 3);
+
+  if (j.done){
+    if (j.streak>=10) { fireConfetti(); toast("Құттықтаймыз! 10 дұрыс қатарынан."); }
+    else if ((j.hearts_left??3) <= 0){ toast("Үш қате — ойын аяқталды.","err"); }
+    finished(); return;
+  }
+
+  const rq = await fetch("/api/wait_or_question?attempt_id="+attemptId);
+  const qq = await rq.json();
+  if (qq.done){ finished(); return; }
+  currentQ = qq.question; renderQuestion(currentQ); btn.disabled = false;
+};
+</script>
+</body>
+</html>
