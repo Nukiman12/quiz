@@ -30,6 +30,28 @@
     </div>
   </section>
 
+  <section class="card">
+    <h3>ИИ арқылы сұрақ генерациялау (Claude)</h3>
+    <div class="grid" style="grid-template-columns:1fr 1fr;">
+      <div class="field"><label>Санат</label><input id="g_cat" placeholder="Excel"></div>
+      <div class="field"><label>Тақырып (қосымша, бос болса — санат)</label><input id="g_topic" placeholder="Формулалар мен функциялар"></div>
+      <div class="field"><label>Сұрақ саны</label><input id="g_count" type="number" min="1" max="30" value="5"></div>
+      <div class="field"><label>Деңгей</label>
+        <select id="g_level">
+          <option value="">Аралас (A/B/C)</option>
+          <option value="A">A — оңай</option>
+          <option value="B">B — орташа</option>
+          <option value="C">C — қиын</option>
+        </select>
+      </div>
+    </div>
+    <div class="row between">
+      <div class="muted" id="g_status"></div>
+      <div><button id="genBtn">Генерациялау</button></div>
+    </div>
+    <div id="g_result" class="grid" style="margin-top:8px"></div>
+  </section>
+
   <section class="card"><h3>Сессиялар</h3><div id="sessions" class="grid"></div></section>
 </div>
 
@@ -72,6 +94,34 @@ async function endSession(id){
   await fetch("/api/admin/end_session", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({session_id:id})});
   loadSessions();
 }
+document.getElementById("genBtn").onclick = async () => {
+  const btn = document.getElementById("genBtn");
+  const status = document.getElementById("g_status");
+  const payload = {
+    category: document.getElementById("g_cat").value.trim(),
+    topic: document.getElementById("g_topic").value.trim(),
+    count: parseInt(document.getElementById("g_count").value||"5",10),
+    level: document.getElementById("g_level").value
+  };
+  if(!payload.category){ alert("Санатты енгізіңіз"); return; }
+  btn.disabled = true; status.textContent = "Генерациялануда... (бұл 1-2 минут алуы мүмкін)";
+  try{
+    const r = await fetch("/api/admin/generate_questions",{method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(payload)});
+    const j = await r.json();
+    if(!r.ok){ status.textContent = j.error || "Қате"; return; }
+    status.textContent = `Қосылды: ${j.added} сұрақ`;
+    document.getElementById("g_result").innerHTML = (j.questions||[]).map(q => `
+      <div class="card">
+        <div><b>[${escapeHtml(q.level)}]</b> ${escapeHtml(q.q)}</div>
+        <div class="muted">${q.options.map(o => o === q.answer ? `<b>✓ ${escapeHtml(o)}</b>` : escapeHtml(o)).join(" • ")}</div>
+      </div>`).join("");
+  }catch(e){
+    status.textContent = "Желі қатесі: " + e;
+  }finally{
+    btn.disabled = false;
+  }
+};
+
 function escapeHtml(str){ return (str??"").replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s])); }
 loadSessions();
 </script>

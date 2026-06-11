@@ -5,3 +5,5 @@ flask-socketio==5.3.6
 python-socketio==5.11.4
 simple-websocket==1.0.0
 openpyxl==3.1.5
+anthropic>=0.79.0
+python-dotenv>=1.0.0

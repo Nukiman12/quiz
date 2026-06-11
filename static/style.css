@@ -70,6 +70,90 @@ button:hover{box-shadow:0 18px 58px rgba(255,43,43,.52);filter:saturate(1.05)}
 
 .footer{color:#b7b7bf;font-size:13px;margin-top:20px;text-align:center;opacity:.9}
 
+/* ---------- Тосттар ---------- */
 .toast{
-  position:fixed;right:22px;bottom:22px;padding:12px 14px;border-radius:12px;background:#14141a;border:1px solid rgba(255,255,255,.1)
+  position:fixed;right:22px;bottom:22px;padding:12px 16px;border-radius:14px;background:#14141a;
+  border:1px solid rgba(255,255,255,.1);display:flex;gap:10px;align-items:center;z-index:10000;
+  box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;transform:translateX(40px);
+  transition:opacity .3s, transform .3s
 }
+.toast.show{opacity:1;transform:translateX(0)}
+.toast-ico{font-size:18px}
+.toast-err{border-color:rgba(255,60,60,.5);color:#ffdede}
+.toast-fire{border-color:rgba(255,170,60,.5);color:#ffe9c9}
+
+/* ---------- Чиптер (санаттар) ---------- */
+.chips label{transition:border-color .2s, background .2s, box-shadow .2s}
+.chips label:has(input:checked){
+  border-color:rgba(255,90,90,.65);background:rgba(255,47,47,.12);
+  box-shadow:0 0 0 3px rgba(255,60,60,.10)
+}
+.chips input[type=checkbox]{accent-color:var(--scarlet)}
+.chips-tools{display:flex;gap:8px;margin-top:8px}
+.btn-ghost{
+  background:transparent;border:1px solid rgba(255,255,255,.14);color:var(--muted);
+  box-shadow:none;font-weight:600;padding:8px 12px;border-radius:10px
+}
+.btn-ghost:hover{border-color:rgba(255,90,90,.5);color:var(--text);box-shadow:none}
+
+/* ---------- Жауап нұсқалары: дұрыс/қате ---------- */
+.opt{cursor:pointer}
+.opt input[type=radio]{accent-color:var(--scarlet)}
+.opt.correct{
+  border-color:rgba(24,208,126,.8)!important;background:rgba(24,208,126,.12)!important;
+  animation:popOk .45s ease
+}
+.opt.wrong{
+  border-color:rgba(255,60,60,.8)!important;background:rgba(255,47,47,.12)!important;
+  animation:shake .45s ease
+}
+.opt.reveal{border-color:rgba(24,208,126,.55)!important;background:rgba(24,208,126,.07)!important}
+.opt.locked{pointer-events:none;opacity:.85}
+@keyframes shake{
+  0%,100%{transform:translateX(0)} 20%{transform:translateX(-7px)}
+  40%{transform:translateX(7px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(4px)}
+}
+@keyframes popOk{
+  0%{transform:scale(1)} 40%{transform:scale(1.025)} 100%{transform:scale(1)}
+}
+.opt .key-hint{
+  margin-left:auto;font-size:11px;color:var(--muted);border:1px solid rgba(255,255,255,.12);
+  border-radius:6px;padding:2px 7px;opacity:.7
+}
+
+/* ---------- Сұрақ ауысу анимациясы ---------- */
+.fade-in{animation:fadeSlide .35s ease}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ---------- Таймер ескертуі ---------- */
+.time-warning{color:var(--scarlet-2);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+
+/* ---------- GIF орындары ---------- */
+.gif-slot{display:flex;justify-content:center;margin:10px 0}
+.gif-slot img{max-width:200px;max-height:160px;border-radius:16px;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+.gif-slot.big img{max-width:280px;max-height:220px}
+.gif-pop{
+  position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);width:120px;height:120px;
+  border-radius:18px;pointer-events:none;z-index:9998;box-shadow:0 16px 60px rgba(0,0,0,.6)
+}
+
+/* ---------- Нәтиже экраны ---------- */
+.result-hero{text-align:center}
+.result-title{text-align:center;font-size:26px;margin:10px 0 4px}
+.result-sub{text-align:center;color:var(--muted);margin-bottom:14px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:14px 0}
+.stat{
+  text-align:center;padding:14px 10px;border-radius:16px;background:#0e0e13;
+  border:1px solid rgba(255,255,255,.08)
+}
+.stat-num{font-size:28px;font-weight:800;background:linear-gradient(90deg,#fff,var(--scarlet-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-label{font-size:12px;color:var(--muted);margin-top:4px}
+.accuracy-ring{
+  width:110px;height:110px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;
+  justify-content:center;font-size:22px;font-weight:800;
+  background:conic-gradient(var(--ok) calc(var(--pct)*1%), #1c1c24 0);position:relative
+}
+.accuracy-ring::before{content:'';position:absolute;inset:9px;border-radius:50%;background:var(--panel)}
+.accuracy-ring span{position:relative}

@@ -19,12 +19,19 @@
     </header>
 
     <section id="stage" class="card">
+      <!-- ======== GIF ОРНЫ №1: қарсы алу гифкасы ========
+           Файлды осында салыңыз: static/img/welcome.gif
+           (файл болмаса — орын автоматты түрде жасырылады) -->
+      <div class="gif-slot big">
+        <img src="/static/img/welcome.gif" alt="" onerror="this.parentElement.style.display='none'">
+      </div>
+
       <p class="muted">Никнейм енгізіп, санаттарды таңдаңыз. Егер оқытушы «Ортақ старт» қосса — старт уақыты келгенде тест өзі басталады.</p>
-      <div class="field"><label for="nick">Никнейм</label><input id="nick" placeholder="Мысалы: Aigerim_2007"></div>
+      <div class="field"><label for="nick">Никнейм</label><input id="nick" placeholder="Мысалы: Aigerim_2007" autocomplete="off"></div>
       <div class="field"><label for="total">Сұрақ саны</label><input id="total" type="number" min="3" max="60" value="9"></div>
       <div class="field">
         <label>Санаттар</label>
-        <div class="chips">
+        <div class="chips" id="chips">
           <label><input type="checkbox" value="Word" checked> Word</label>
           <label><input type="checkbox" value="Excel" checked> Excel</label>
           <label><input type="checkbox" value="Python" checked> Python</label>
@@ -36,12 +43,21 @@
           <label><input type="checkbox" value="Linux" checked> Linux</label>
           <label><input type="checkbox" value="Git" checked> Git</label>
         </div>
+        <div class="chips-tools">
+          <button type="button" class="btn-ghost" id="catsAll">Бәрін таңдау</button>
+          <button type="button" class="btn-ghost" id="catsNone">Тазалау</button>
+        </div>
       </div>
-      <div class="actions"><button id="startBtn">Бастау</button></div>
+      <div class="actions"><button id="startBtn">🚀 Бастау</button></div>
     </section>
 
     <section id="wait" class="card" style="display:none">
-      <h3>Сабақ басталуын күтіңіз…</h3>
+      <!-- ======== GIF ОРНЫ №2: күту гифкасы ========
+           Файлды осында салыңыз: static/img/waiting.gif -->
+      <div class="gif-slot">
+        <img src="/static/img/waiting.gif" alt="" onerror="this.parentElement.style.display='none'">
+      </div>
+      <h3>Сабақ басталуын күтіңіз… ⏳</h3>
       <div>Старт уақыты: <b id="startAt">—</b></div>
       <div class="muted">Ортақ старт режимі қосулы.</div>
     </section>
@@ -51,38 +67,75 @@
         <div>Студент: <b id="who"></b></div>
         <div>Сұрақ: <span id="counter"></span> • Қалған уақыт: <b id="left">—</b></div>
       </div>
-      <div id="meta" class="muted"></div>
+      <div class="progress"><div class="bar" id="quizBar" style="width:0%"></div></div>
+      <div id="meta" class="muted" style="margin-top:8px"></div>
 
       <div class="row between" style="margin:8px 0 6px">
         <div id="streakWrap" class="muted"></div>
         <div id="livesWrap"></div>
       </div>
 
-      <h3 id="qtext" class="q"></h3>
-      <div id="opts" class="opts"></div>
-      <div class="actions"><button id="submitBtn">Жауап беру</button></div>
+      <div id="qbox">
+        <h3 id="qtext" class="q"></h3>
+        <div id="opts" class="opts"></div>
+      </div>
+      <div class="actions" style="margin-top:12px">
+        <button id="submitBtn">Жауап беру (Enter)</button>
+        <span class="muted" style="margin-left:10px;font-size:12px">💡 1-9 пернелерімен нұсқаны таңдауға болады</span>
+      </div>
+    </section>
+
+    <section id="result" class="card" style="display:none">
+      <!-- ======== GIF ОРНЫ №3 және №4: жеңіс / жеңіліс гифкалары ========
+           Жеңіс:   static/img/win.gif   (тест сәтті аяқталғанда)
+           Жеңіліс: static/img/lose.gif  (3 қате — жүректер таусылғанда) -->
+      <div class="result-hero gif-slot big">
+        <img id="resultGif" src="" alt="" onerror="this.parentElement.style.display='none'">
+      </div>
+
+      <h2 class="result-title" id="resultTitle"></h2>
+      <div class="result-sub" id="resultSub"></div>
+
+      <div class="accuracy-ring" id="accRing" style="--pct:0"><span id="accText">0%</span></div>
+
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-num" id="stCorrect">0</div><div class="stat-label">✅ Дұрыс</div></div>
+        <div class="stat"><div class="stat-num" id="stWrong">0</div><div class="stat-label">❌ Қате</div></div>
+        <div class="stat"><div class="stat-num" id="stStreak">0</div><div class="stat-label">🔥 Үздік серия</div></div>
+        <div class="stat"><div class="stat-num" id="stTime">—</div><div class="stat-label">⏱ Уақыт</div></div>
+      </div>
+
+      <div class="actions" style="text-align:center">
+        <button id="againBtn">🔄 Қайта ойнау</button>
+      </div>
     </section>
 
     <div class="footer">© PolyTech Scarlet Quiz — Flask • SQLite • Socket.IO</div>
   </div>
 
 <script type="module">
-import { fireConfetti, toast } from '/static/app.js';
+import { fireConfetti, miniConfetti, emojiBurst, toast } from '/static/app.js';
 const sock = io();
 
 let studentId=null, attemptId=null, totalQ=0, currentQ=null;
 let startTime=null, durationSec=0, timerId=null;
+let stats = { correct:0, wrong:0, maxStreak:0, startedAt:null };
+
+const $ = id => document.getElementById(id);
 
 function getCats(){
-  return [...document.querySelectorAll('input[type="checkbox"]:checked')].map(x=>x.value);
+  return [...document.querySelectorAll('#chips input[type="checkbox"]:checked')].map(x=>x.value);
 }
+$("catsAll").onclick = () => document.querySelectorAll('#chips input').forEach(c=>c.checked=true);
+$("catsNone").onclick = () => document.querySelectorAll('#chips input').forEach(c=>c.checked=false);
 
-document.getElementById("startBtn").onclick = async () => {
-  const nick = document.getElementById("nick").value.trim();
-  const total = parseInt(document.getElementById("total").value||"9",10);
+$("startBtn").onclick = async () => {
+  const nick = $("nick").value.trim();
+  const total = parseInt($("total").value||"9",10);
   const cats = getCats();
-  if (!nick) { toast("Никнейм енгізіңіз","err"); return; }
+  if (!nick) { toast("Никнейм енгізіңіз","err"); $("nick").focus(); return; }
   if (!total || total<3) { toast("Кемінде 3 сұрақ таңдаңыз","err"); return; }
+  if (!cats.length) { toast("Кемінде бір санат таңдаңыз","err"); return; }
 
   const deviceInfo = { ua: navigator.userAgent, lang: navigator.language, dpr: window.devicePixelRatio||1 };
   let r = await fetch("/api/register",{method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({nickname:nick, device_info: deviceInfo})});
@@ -93,24 +146,26 @@ document.getElementById("startBtn").onclick = async () => {
   j = await r.json(); if(!r.ok){ toast(j.error||"Қате","err"); return; }
 
   attemptId = j.attempt_id; totalQ = j.total; startTime = j.start_time; durationSec = j.duration_sec||0;
+  stats = { correct:0, wrong:0, maxStreak:0, startedAt:Date.now() };
 
-  document.getElementById("stage").style.display="none";
-  document.getElementById("who").innerText = `${studentId} • ${nick}`;
+  $("stage").style.display="none";
+  $("who").innerText = `${studentId} • ${nick}`;
   renderStreak(0); renderLives(3);
 
   if (j.waiting){
-    document.getElementById("wait").style.display="block";
-    if (startTime) document.getElementById("startAt").innerText = new Date(startTime*1000).toLocaleString();
+    $("wait").style.display="block";
+    if (startTime) $("startAt").innerText = new Date(startTime*1000).toLocaleString();
     const poll = async () => {
       const rr = await fetch("/api/wait_or_question?attempt_id="+attemptId);
       const jj = await rr.json();
       if (jj.waiting){ setTimeout(poll, 1000); return; }
-      document.getElementById("wait").style.display="none";
-      document.getElementById("quiz").style.display="block";
+      $("wait").style.display="none";
+      $("quiz").style.display="block";
+      stats.startedAt = Date.now();
       currentQ = jj.question; renderQuestion(currentQ); beginTimer();
     }; poll();
   } else {
-    document.getElementById("quiz").style.display="block";
+    $("quiz").style.display="block";
     currentQ = j.question; renderQuestion(currentQ); beginTimer();
   }
 };
@@ -120,22 +175,30 @@ function beginTimer(){
   function tick(){
     const now = Math.floor(Date.now()/1000);
     const left = startTime + durationSec - now;
-    document.getElementById("left").innerText = left<=0 ? "0м 0с" : `${Math.floor(left/60)}м ${left%60}с`;
+    const el = $("left");
+    el.innerText = left<=0 ? "0м 0с" : `${Math.floor(left/60)}м ${left%60}с`;
+    el.classList.toggle("time-warning", left>0 && left<=30);
     if (left <= 0) clearInterval(timerId);
   }
   tick(); timerId = setInterval(tick, 1000);
 }
 
 function renderQuestion(q){
-  if (!q){ finished(); return; }
-  document.getElementById("counter").innerText = (q.idx+1) + " / " + totalQ;
-  document.getElementById("qtext").innerText = q.q;
-  document.getElementById("meta").innerText = `Санат: ${q.category} • Деңгей: ${q.level}`;
-  document.getElementById("opts").innerHTML = q.options.map(o=>`<label class="opt"><input type="radio" name="opt" value="${o}"> ${o}</label>`).join("");
+  if (!q){ showResult(); return; }
+  $("counter").innerText = (q.idx+1) + " / " + totalQ;
+  $("quizBar").style.width = Math.round((q.idx/totalQ)*100) + "%";
+  $("qtext").innerText = q.q;
+  $("meta").innerText = `Санат: ${q.category} • Деңгей: ${q.level}`;
+  $("opts").innerHTML = q.options.map((o,i)=>`
+    <label class="opt"><input type="radio" name="opt" value="${escapeAttr(o)}"> ${escapeHtml(o)}
+      <span class="key-hint">${i+1}</span>
+    </label>`).join("");
+  const box = $("qbox");
+  box.classList.remove("fade-in"); void box.offsetWidth; box.classList.add("fade-in");
 }
 
 function renderStreak(n){
-  const el = document.getElementById("streakWrap");
+  const el = $("streakWrap");
   if (!n || n<=0){ el.innerHTML = ""; return; }
   el.innerHTML = `<span style="display:inline-flex;align-items:center;gap:8px;font-weight:700">
     <img src="/static/img/fire.gif" alt="fire" style="width:24px;height:24px;border-radius:4px"> Серия: ${n}
@@ -143,29 +206,92 @@ function renderStreak(n){
 }
 
 function renderLives(heartsLeft){
-  const el = document.getElementById("livesWrap");
+  const el = $("livesWrap");
   const total = 3;
   let html = '<div class="row" style="gap:6px">';
   for (let i=0;i<total;i++){
     const on = i < heartsLeft;
-    html += `<img src="/static/img/heart.gif" alt="heart" style="width:22px;height:22px;opacity:${on?1:.25}">`;
+    html += `<img src="/static/img/heart.gif" alt="heart" style="width:22px;height:22px;opacity:${on?1:.25};filter:${on?'none':'grayscale(1)'}">`;
   }
   html += '</div>';
   el.innerHTML = html;
 }
 
-function finished(){
-  document.getElementById("qtext").innerText = "Тест аяқталды. Рақмет!";
-  document.getElementById("opts").innerHTML = "";
-  document.getElementById("submitBtn").style.display = "none";
-  document.getElementById("counter").innerText = totalQ + " / " + totalQ;
+// ======== GIF ОРНЫ №5: дұрыс жауап кезіндегі қалқымалы гифка ========
+// Файлды осында салыңыз: static/img/correct.gif
+function popCorrectGif(){
+  const img = document.createElement('img');
+  img.src = '/static/img/correct.gif';
+  img.className = 'gif-pop';
+  img.onerror = () => img.remove();   // файл болмаса — ештеңе көрінбейді
+  document.body.appendChild(img);
+  img.animate(
+    [{opacity:0, transform:'translate(-50%,-50%) scale(.5)'},
+     {opacity:1, transform:'translate(-50%,-50%) scale(1.05)', offset:.25},
+     {opacity:1, transform:'translate(-50%,-50%) scale(1)', offset:.75},
+     {opacity:0, transform:'translate(-50%,-60%) scale(.9)'}],
+    {duration:1000, easing:'ease-out'}
+  ).onfinish = () => img.remove();
 }
 
-document.getElementById("submitBtn").onclick = async () => {
+function highlightAnswer(selectedValue, correct, correctAnswer){
+  document.querySelectorAll('.opt').forEach(lbl => {
+    lbl.classList.add('locked');
+    const val = lbl.querySelector('input').value;
+    if (val === selectedValue) lbl.classList.add(correct ? 'correct' : 'wrong');
+    if (!correct && val === correctAnswer) lbl.classList.add('reveal');
+  });
+}
+
+function showResult(reason){
+  clearInterval(timerId);
+  $("quiz").style.display = "none";
+  const res = $("result");
+  res.style.display = "block";
+
+  const answered = stats.correct + stats.wrong;
+  const pct = answered ? Math.round((stats.correct/answered)*100) : 0;
+  const lost = reason === "hearts";
+
+  // Жеңіс/жеңіліс гифкасын таңдау
+  const gif = $("resultGif");
+  gif.parentElement.style.display = "";
+  gif.src = lost ? "/static/img/lose.gif" : "/static/img/win.gif";
+
+  $("resultTitle").innerText = lost ? "Жүректер таусылды 💔" :
+    (reason === "streak" ? "Керемет! 10 дұрыс қатарынан! 🏆" : "Тест аяқталды! 🎉");
+  $("resultSub").innerText = lost ? "Келесі жолы сәттілік тілейміз — қайталап көріңіз!" :
+    pct >= 80 ? "Тамаша нәтиже!" : pct >= 50 ? "Жақсы, бірақ әлі де өсуге болады." : "Қайталау — білім анасы. Тағы көріңіз!";
+
+  $("stCorrect").innerText = stats.correct;
+  $("stWrong").innerText = stats.wrong;
+  $("stStreak").innerText = stats.maxStreak;
+  const secs = stats.startedAt ? Math.round((Date.now()-stats.startedAt)/1000) : 0;
+  $("stTime").innerText = secs ? `${Math.floor(secs/60)}м ${secs%60}с` : "—";
+
+  // Дәлдік сақинасының анимациясы
+  const ring = $("accRing"), accText = $("accText");
+  let cur = 0;
+  const step = () => {
+    cur = Math.min(pct, cur+2);
+    ring.style.setProperty('--pct', cur);
+    accText.innerText = cur + "%";
+    if (cur < pct) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+
+  if (!lost && pct >= 50) fireConfetti();
+  if (lost) emojiBurst('💔', 8);
+}
+
+$("againBtn").onclick = () => location.reload();
+
+$("submitBtn").onclick = submitAnswer;
+async function submitAnswer(){
   const sel = document.querySelector('input[name="opt"]:checked');
   if (!sel){ toast("Жауапты таңдаңыз","err"); return; }
   const ans = sel.value;
-  const btn = document.getElementById("submitBtn");
+  const btn = $("submitBtn");
   btn.disabled = true;
 
   const r = await fetch("/api/submit",{method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({attempt_id:attemptId, question_id: currentQ.id, answer: ans})});
@@ -177,21 +303,57 @@ document.getElementById("submitBtn").onclick = async () => {
   }
 
   const j = await r.json();
-  renderStreak(j.streak);
-  if (!j.correct) toast("Қате. Жүрек кеміді.","err");
-  renderLives(j.hearts_left ?? 3);
 
-  if (j.done){
-    if (j.streak>=10) { fireConfetti(); toast("Құттықтаймыз! 10 дұрыс қатарынан."); }
-    else if ((j.hearts_left??3) <= 0){ toast("Үш қате — ойын аяқталды.","err"); }
-    finished(); return;
+  // Жауапты бояу: жасыл/қызыл + дұрысын көрсету
+  highlightAnswer(ans, j.correct, j.correct_answer);
+
+  if (j.correct){
+    stats.correct++;
+    stats.maxStreak = Math.max(stats.maxStreak, j.streak||0);
+    const rect = btn.getBoundingClientRect();
+    miniConfetti(rect.left + rect.width/2, rect.top);
+    popCorrectGif();
+    if (j.streak === 3) { toast("3 қатарынан! Жалғастыр! 🔥","fire"); emojiBurst('🔥',6); }
+    else if (j.streak === 5) { toast("5 қатарынан! От жанып тұр! 🔥🔥","fire"); emojiBurst('🔥',10); }
+    else if (j.streak === 7) { toast("7 қатарынан! Тоқтамайық! ⚡","fire"); emojiBurst('⚡',10); }
+  } else {
+    stats.wrong++;
+    toast("Қате. Дұрысы жасылмен белгіленді.","err");
   }
 
-  const rq = await fetch("/api/wait_or_question?attempt_id="+attemptId);
-  const qq = await rq.json();
-  if (qq.done){ finished(); return; }
-  currentQ = qq.question; renderQuestion(currentQ); btn.disabled = false;
-};
+  renderStreak(j.streak);
+  renderLives(j.hearts_left ?? 3);
+
+  // Нәтижені көрсетуге кідіріс — студент дұрыс жауапты көріп үлгереді
+  const delay = j.correct ? 800 : 1600;
+  setTimeout(async () => {
+    if (j.done){
+      const reason = (j.hearts_left??3) <= 0 ? "hearts" : (j.streak>=10 ? "streak" : "normal");
+      $("quizBar").style.width = "100%";
+      showResult(reason);
+      return;
+    }
+    const rq = await fetch("/api/wait_or_question?attempt_id="+attemptId);
+    const qq = await rq.json();
+    if (qq.done){ showResult("normal"); return; }
+    currentQ = qq.question; renderQuestion(currentQ); btn.disabled = false;
+  }, delay);
+}
+
+// Пернетақта: 1-9 — нұсқа таңдау, Enter — жауап беру
+document.addEventListener('keydown', (e) => {
+  if ($("quiz").style.display === "none") return;
+  if (e.key >= '1' && e.key <= '9'){
+    const radios = document.querySelectorAll('input[name="opt"]');
+    const idx = parseInt(e.key,10)-1;
+    if (radios[idx] && !radios[idx].closest('.opt').classList.contains('locked')) radios[idx].checked = true;
+  } else if (e.key === 'Enter' && !$("submitBtn").disabled){
+    submitAnswer();
+  }
+});
+
+function escapeHtml(str){ return (str??"").replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s])); }
+function escapeAttr(str){ return escapeHtml(str); }
 </script>
 </body>
 </html>

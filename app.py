@@ -1,5 +1,9 @@
-import os, time, json, io, csv, random
+import os, time, json, io, csv, random, re
+import anthropic
+from dotenv import load_dotenv
 from flask import Flask, request, jsonify, render_template, redirect, url_for, session, send_file, abort
+
+load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
 from flask_cors import CORS
 from flask_socketio import SocketIO, emit
 from sqlalchemy import create_engine, Column, Integer, String, Text, Boolean, ForeignKey
@@ -76,9 +80,14 @@ class Result(Base):
 Base.metadata.create_all(engine)
 
 # --------- Сұрақтар ---------
-with open(os.path.join(os.path.dirname(__file__), "data", "questions_kz.json"), "r", encoding="utf-8") as f:
+QUESTIONS_PATH = os.path.join(os.path.dirname(__file__), "data", "questions_kz.json")
+with open(QUESTIONS_PATH, "r", encoding="utf-8") as f:
     QUESTIONS = json.load(f)
 Q_BY_ID = {q["id"]: q for q in QUESTIONS}
+
+def save_questions():
+    with open(QUESTIONS_PATH, "w", encoding="utf-8") as f:
+        json.dump(QUESTIONS, f, ensure_ascii=False, indent=2)
 
 def sample_plan(categories, total):
     pool = [q for q in QUESTIONS if q["category"] in categories]
@@ -262,6 +271,7 @@ def api_submit():
     return jsonify({
         "ok": True,
         "correct": correct,
+        "correct_answer": q["answer"],
         "next_index": att.current_index,
         "done": att.finished_at is not None,
         "streak": att.streak_correct,
@@ -341,6 +351,121 @@ def api_admin_list_sessions():
             "total_questions": s.total_questions, "lock_back": s.lock_back, "created_at": s.created_at
         })
     return jsonify(out)
+
+# --------- Admin: ИИ арқылы сұрақ генерациялау ---------
+_anthropic_client = None
+
+def get_anthropic_client():
+    global _anthropic_client
+    if _anthropic_client is None:
+        if not os.environ.get("ANTHROPIC_API_KEY"):
+            raise RuntimeError("ANTHROPIC_API_KEY орнатылмаған (переменная окружения не задана)")
+        _anthropic_client = anthropic.Anthropic()
+    return _anthropic_client
+
+GENERATION_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "questions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "q": {"type": "string"},
+                    "options": {"type": "array", "items": {"type": "string"}},
+                    "answer": {"type": "string"},
+                    "level": {"type": "string", "enum": ["A", "B", "C"]}
+                },
+                "required": ["q", "options", "answer", "level"],
+                "additionalProperties": False
+            }
+        }
+    },
+    "required": ["questions"],
+    "additionalProperties": False
+}
+
+@app.route("/api/admin/generate_questions", methods=["POST"])
+def api_admin_generate_questions():
+    if not is_teacher(): return abort(403)
+    data = request.get_json(force=True, silent=True) or {}
+    category = (data.get("category") or "").strip()
+    if not category:
+        return jsonify({"error": "Санат (category) қажет"}), 400
+    topic = (data.get("topic") or category).strip()
+    level = (data.get("level") or "").strip().upper()
+    try:
+        count = max(1, min(30, int(data.get("count") or 5)))
+    except (TypeError, ValueError):
+        count = 5
+
+    # Бар сұрақтарды қайталамау үшін мысал ретінде береміз
+    existing = [q["q"] for q in QUESTIONS if q["category"] == category][:40]
+
+    level_line = f"Барлық сұрақтың деңгейі: {level}." if level in ("A", "B", "C") else \
+        "Деңгейлерді аралас бер: A (оңай), B (орташа), C (қиын)."
+    user_prompt = (
+        f"Тақырып: {topic}\n"
+        f"Санат: {category}\n"
+        f"Сұрақ саны: {count}\n"
+        f"{level_line}\n"
+        + (("Бұл сұрақтар базада бар, оларды қайталама:\n- " + "\n- ".join(existing) + "\n") if existing else "")
+    )
+
+    try:
+        client = get_anthropic_client()
+        response = client.messages.create(
+            model="claude-opus-4-8",
+            max_tokens=16000,
+            system=(
+                "Сен колледж студенттеріне арналған информатика тесттерін құрастыратын әдіскерсің. "
+                "Сұрақтарды қазақ тілінде жаз (бағдарламалық интерфейс атаулары ағылшынша қала береді, "
+                "мысалы 'File → Save'). Әр сұраққа 3 жауап нұсқасын бер, дұрыс жауап біреу ғана болсын "
+                "және ол options тізімінің ішінде сөзбе-сөз болуы керек. Дұрыс жауаптың орнын араластыр. "
+                "Деңгейлер: A — оңай (анықтамалар, негізгі әрекеттер), B — орташа, C — қиын (талдау, тәжірибе)."
+            ),
+            messages=[{"role": "user", "content": user_prompt}],
+            output_config={"format": {"type": "json_schema", "schema": GENERATION_SCHEMA}},
+        )
+    except RuntimeError as e:
+        return jsonify({"error": str(e)}), 500
+    except anthropic.AuthenticationError:
+        return jsonify({"error": "ANTHROPIC_API_KEY жарамсыз"}), 500
+    except anthropic.RateLimitError:
+        return jsonify({"error": "API лимиті асып кетті, сәл кейінірек қайталаңыз"}), 429
+    except anthropic.APIError as e:
+        return jsonify({"error": f"Anthropic API қатесі: {e.message}"}), 502
+
+    if response.stop_reason == "refusal":
+        return jsonify({"error": "Модель бұл тақырыпқа сұрақ құрастырудан бас тартты"}), 422
+
+    text = next(b.text for b in response.content if b.type == "text")
+    generated = json.loads(text)["questions"]
+
+    slug = re.sub(r"[^a-z0-9]+", "", category.lower()) or "ai"
+    batch = int(time.time())
+    added = []
+    for i, g in enumerate(generated):
+        options = [str(o).strip() for o in g["options"]]
+        answer = str(g["answer"]).strip()
+        if answer not in options or len(options) < 2:
+            continue  # жарамсыз сұрақты өткізіп жібереміз
+        new_q = {
+            "id": f"{slug}-ai{batch}-{i+1}",
+            "category": category,
+            "level": g["level"],
+            "q": str(g["q"]).strip(),
+            "options": options,
+            "answer": answer,
+        }
+        QUESTIONS.append(new_q)
+        Q_BY_ID[new_q["id"]] = new_q
+        added.append(new_q)
+
+    if added:
+        save_questions()
+
+    return jsonify({"ok": True, "added": len(added), "questions": added})
 
 # --------- Экспорт ---------
 @app.route("/admin/export.csv")
